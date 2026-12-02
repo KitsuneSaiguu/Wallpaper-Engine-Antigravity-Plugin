@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebWallGL Fallback</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090d1a;
+    }
+    .bg {
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(77, 166, 255, 0.24), transparent 48%),
+        radial-gradient(circle at 78% 24%, rgba(164, 108, 255, 0.22), transparent 50%),
+        radial-gradient(circle at 54% 82%, rgba(72, 224, 184, 0.16), transparent 52%),
+        linear-gradient(135deg, #090d1a 0%, #121a30 50%, #0b1325 100%);
+      filter: blur(28px);
+      animation: drift 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes drift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+      50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.04); }
+      100% { transform: translate3d(-1%, 2%, 0) scale(1.01); }
+    }
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <canvas id="fx"></canvas>
+  <script>
+    (function () {
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      var canvas = document.getElementById('fx');
+      var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      if (!ctx) return;
+
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var particles = [];
+      var dpr = 1;
+      var w = 0;
+      var h = 0;
+      var raf = 0;
+
+      function resize() {
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        w = window.innerWidth || 1280;
+        h = window.innerHeight || 720;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        particles = [];
+        var count = 36;
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.8 + Math.random() * 2.1,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -0.1 - Math.random() * 0.25,
+            a: 0.16 + Math.random() * 0.34,
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          if (!reduced) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+            if (p.x < -8) p.x = w + 8;
+            if (p.x > w + 8) p.x = -8;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(210, 232, 255, ' + p.a.toFixed(3) + ')';
+          ctx.fill();
+        }
+        if (!reduced && !document.hidden) {
+          raf = requestAnimationFrame(draw);
+        }
+      }
+
+      resize();
+      initParticles();
+      draw();
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        } else if (!document.hidden && !reduced && !raf) {
+          raf = requestAnimationFrame(draw);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

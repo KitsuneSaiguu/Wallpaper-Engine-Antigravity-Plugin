@@ -1,0 +1,8 @@
+{
+  "name": "wallpaper-engine",
+  "displayName": "Wallpaper Engine",
+  "version": "1.0.0",
+  "description": "Live Steam Workshop Scene/Web/Video/Image wallpapers, custom folders, uploads, system fonts, and auto-rotation for Antigravity.",
+  "logo": "assets/logo.png",
+  "author": "elysia395 / Antigravity Port"
+}

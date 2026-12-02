@@ -1,0 +1,10 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Wallpaper Engine Liquid Glass",
+  "description": "Provides liquid glass styling state and runtime bundle for wallpaper-engine.",
+  "has_web_ui": false
+}

@@ -1,0 +1,7 @@
+{
+  "name": "wallpaper-engine-glass",
+  "displayName": "Wallpaper Engine · Liquid Glass",
+  "version": "1.0.0",
+  "description": "Independent liquid glass subpackage for Wallpaper Engine: applies adjustable frosted liquid glass, color tint, blur, border glow, and readability floor across Antigravity settings window, chat canvas, and sidebars. Disable this plugin row anytime to restore native Antigravity appearance without affecting wallpaper or font features.",
+  "logo": "assets/logo.png"
+}

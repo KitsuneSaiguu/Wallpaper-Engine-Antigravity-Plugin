@@ -1,0 +1,10 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Wallpaper Engine",
+  "description": "Wallpaper Engine daemon for Antigravity",
+  "has_web_ui": false
+}

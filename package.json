@@ -1,0 +1,16 @@
+{
+  "name": "antigravity-wallpaper-engine-suite",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Wallpaper Engine suite and Liquid Glass subpackage for Antigravity",
+  "license": "MIT",
+  "dependencies": {
+    "webwallgl": "^3.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "install:plugins": "node scripts/install-plugins.mjs",
+    "test": "node test/verify-core.mjs && node test/verify-glass-subpackage.mjs && node test/verify-e2e-browser.mjs",
+    "verify": "npm run build && npm test"
+  }
+}
